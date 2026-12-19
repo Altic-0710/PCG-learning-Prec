@@ -4,11 +4,11 @@ include(FetchContent)
 FetchContent_Declare(
     doctest
     GIT_REPOSITORY https://github.com/doctest/doctest.git
-    GIT_TAG v2.4.11
+    GIT_TAG v2.4.12
 )
 FetchContent_MakeAvailable(doctest)
 
-# doctest 2.4.11 会前向声明 std::tuple。VS 2026 把这当成非法特化并警告 C5285。
+# doctest 2.4.12 会前向声明 std::tuple。VS 2026 把这当成非法特化并警告 C5285。
 # 让测试改用标准库头文件。放在拉取之后，这样只作用于下面这五个测试程序。
 add_compile_definitions(DOCTEST_CONFIG_USE_STD_HEADERS)
 
